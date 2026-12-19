@@ -10,10 +10,10 @@
   const closeButton = $('#closePreview');
   const originalParents = new WeakMap();
   const darkcordFocus = {
-    width: 465.64,
-    height: 405,
-    x: 582,
-    y: 175
+    width: 501,
+    height: 322.484375,
+    x: 547,
+    y: 223.796875
   };
   let activeStage = null;
   let activeExpandButton = null;
