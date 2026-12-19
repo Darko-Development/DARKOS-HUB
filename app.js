@@ -114,7 +114,7 @@
     const frame = $('iframe', stage);
     if (!frame) return;
     if (stage.dataset.previewKind === 'darkcord') {
-      const scale = Math.min(1, stage.clientWidth / darkcordFocus.width);
+      const scale = stage.clientWidth / darkcordFocus.width;
       const targetWidth = darkcordFocus.width * scale;
       stage.style.height = `${darkcordFocus.height * scale}px`;
       frame.style.width = '1080px';
