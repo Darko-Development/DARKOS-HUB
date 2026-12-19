@@ -250,9 +250,17 @@
     let activeIndex = slides.findIndex(slide => slide.classList.contains('is-active'));
     if (activeIndex < 0) activeIndex = 0;
     window.setInterval(() => {
-      slides[activeIndex].classList.remove('is-active');
+      const outgoing = slides[activeIndex];
+      outgoing.classList.remove('is-active');
+      outgoing.classList.add('is-shuffling');
       activeIndex = (activeIndex + 1) % slides.length;
-      slides[activeIndex].classList.add('is-active');
+      const incoming = slides[activeIndex];
+      incoming.classList.remove('is-shuffling');
+      incoming.classList.add('is-active', 'is-entering');
+      window.setTimeout(() => {
+        outgoing.classList.remove('is-shuffling');
+        incoming.classList.remove('is-entering');
+      }, 850);
       index.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
       const caption = captions[slides[activeIndex].dataset.heroSlide];
       if (caption) {
