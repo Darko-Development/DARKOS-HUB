@@ -247,9 +247,8 @@
       dwut: ['FEATURED PROJECT', 'One toolkit. Your whole PC.'],
       darkcord: ['CLIENT PAGE', 'Choose your Discord client.']
     };
-    let activeIndex = 0;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
+    let activeIndex = slides.findIndex(slide => slide.classList.contains('is-active'));
+    if (activeIndex < 0) activeIndex = 0;
     window.setInterval(() => {
       slides[activeIndex].classList.remove('is-active');
       activeIndex = (activeIndex + 1) % slides.length;
@@ -305,6 +304,9 @@
   }
 
   function init() {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    window.addEventListener('pageshow', () => window.scrollTo(0, 0), { once: true });
     $('#currentYear').textContent = String(new Date().getFullYear());
     setupNavigation();
     setupDialog();
