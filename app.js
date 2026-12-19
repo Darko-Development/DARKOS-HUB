@@ -240,10 +240,15 @@
   function setupHeroCarousel() {
     const slides = $$('.hero-slide-card');
     const index = $('[data-hero-index]');
-    if (slides.length < 2 || !index) return;
+    const target = $('.hero-window-images');
+    if (slides.length < 2 || !index || !target) return;
     let activeIndex = slides.findIndex(slide => slide.classList.contains('is-active'));
     if (activeIndex < 0) activeIndex = 0;
-    window.setInterval(() => {
+    let autoShuffle = null;
+    let isShuffling = false;
+    const shuffle = () => {
+      if (isShuffling) return;
+      isShuffling = true;
       const outgoing = slides[activeIndex];
       outgoing.classList.remove('is-active');
       outgoing.classList.add('is-shuffling');
@@ -254,9 +259,19 @@
       window.setTimeout(() => {
         outgoing.classList.remove('is-shuffling');
         incoming.classList.remove('is-entering');
-      }, 1200);
+        isShuffling = false;
+      }, 1350);
       index.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-    }, 4000);
+    };
+    const startAutoShuffle = () => {
+      if (autoShuffle) window.clearInterval(autoShuffle);
+      autoShuffle = window.setInterval(shuffle, 4000);
+    };
+    target.addEventListener('click', () => {
+      shuffle();
+      startAutoShuffle();
+    });
+    startAutoShuffle();
   }
 
   function setupMotion() {

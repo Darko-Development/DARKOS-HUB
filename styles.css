@@ -103,14 +103,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--pink-light);outline
 .mini-slime .slime{--sz:27px!important}
 .hero-window-title,.hero-window-version{font:400 7px var(--mono);letter-spacing:.13em;color:#8e8791}
 .hero-window-version{color:#df64bf}
-.hero-window-images{position:relative;width:100%;aspect-ratio:1000/562;overflow:hidden;background:#09090b}
+.hero-window-images{position:relative;width:100%;aspect-ratio:1000/562;overflow:hidden;background:#09090b;border:0;padding:0;text-align:left;cursor:pointer}
 .hero-slide-card{position:absolute;inset:0;overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:8px;background:#09090b;opacity:.68;transform:translate(-28px,-24px) rotate(-3deg) scale(.92);transform-origin:center;transition:opacity .65s ease,transform .85s cubic-bezier(.22,.75,.25,1);box-shadow:0 22px 55px rgba(0,0,0,.5)}
 .hero-slide-card.is-active{z-index:3;opacity:1;transform:translate(0,0) rotate(0) scale(1)}
-.hero-slide-card.is-entering{z-index:4;animation:heroCardIn 1.2s cubic-bezier(.16,1,.3,1)!important;will-change:transform,opacity}
-.hero-slide-card.is-shuffling{z-index:2;animation:heroCardOut 1.2s cubic-bezier(.16,1,.3,1)!important;will-change:transform,opacity}
+.hero-slide-card.is-entering{z-index:4;animation:heroCardIn 1.35s cubic-bezier(.22,.82,.24,1)!important;will-change:transform,opacity}
+.hero-slide-card.is-shuffling{z-index:2;animation:heroCardOut 1.35s cubic-bezier(.22,.82,.24,1)!important;will-change:transform,opacity}
 .hero-slide{display:block;width:100%;height:100%;object-fit:cover;background:#09090b}
-@keyframes heroCardIn{0%{opacity:0;transform:translateX(12%) rotate(3deg) scale(.96)}45%{opacity:.55}100%{opacity:1;transform:translateX(0) rotate(0) scale(1)}}
-@keyframes heroCardOut{0%{opacity:1;transform:translateX(0) rotate(0) scale(1)}55%{opacity:.45}100%{opacity:0;transform:translateX(-12%) rotate(-3deg) scale(.96)}}
+@keyframes heroCardIn{0%{opacity:0;transform:translateX(10%) rotate(2deg) scale(.97)}38%{opacity:.42}72%{opacity:.82}100%{opacity:1;transform:translateX(0) rotate(0) scale(1)}}
+@keyframes heroCardOut{0%{opacity:1;transform:translateX(0) rotate(0) scale(1)}28%{opacity:.86}62%{opacity:.46}100%{opacity:0;transform:translateX(-10%) rotate(-2deg) scale(.97)}}
 .hero-window-caption{min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 15px;background:#0e0e10}
 .hero-window-caption span{font:400 7px var(--mono);letter-spacing:.13em;color:#9c91a0}
 .hero-window-caption strong{font-size:10px;color:#eee7f0}
