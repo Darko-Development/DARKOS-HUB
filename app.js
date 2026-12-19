@@ -13,7 +13,7 @@
     width: 501,
     height: 322.484375,
     x: 547,
-    y: 223.796875
+    y: 87.796875
   };
   let activeStage = null;
   let activeExpandButton = null;
@@ -54,7 +54,7 @@
           </div>
           <div class="preview-stage" data-preview-stage="${escapeHTML(project.id)}" data-preview-kind="${escapeHTML(project.previewKind)}">
             <div class="preview-loading"><span class="loading-line"></span><span>Loading official preview…</span></div>
-            <iframe src="${escapeHTML(project.previewUrl)}" title="${escapeHTML(project.previewTitle)}" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write"></iframe>
+            <iframe src="${escapeHTML(project.previewUrl)}" title="${escapeHTML(project.previewTitle)}" loading="lazy" scrolling="no" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write"></iframe>
           </div>
           <div class="preview-note"><span>${escapeHTML(project.previewKind === 'dwut' ? 'SAFE BROWSER DEMO' : 'BROWSER-ONLY SIMULATION')}</span><p>${escapeHTML(project.previewNote)}</p></div>
         </div>
@@ -114,11 +114,12 @@
     const frame = $('iframe', stage);
     if (!frame) return;
     if (stage.dataset.previewKind === 'darkcord') {
-      const scale = stage.clientWidth / darkcordFocus.width;
+      const scale = Math.min(1, stage.clientWidth / darkcordFocus.width);
+      const targetWidth = darkcordFocus.width * scale;
       stage.style.height = `${darkcordFocus.height * scale}px`;
       frame.style.width = '1080px';
       frame.style.height = '760px';
-      frame.style.left = '0';
+      frame.style.left = `${(stage.clientWidth - targetWidth) / 2}px`;
       frame.style.top = '0';
       frame.style.transform = `scale(${scale}) translate(-${darkcordFocus.x}px, -${darkcordFocus.y}px)`;
       return;
@@ -236,6 +237,30 @@
     }));
   }
 
+  function setupHeroCarousel() {
+    const slides = $$('.hero-slide');
+    const label = $('[data-hero-caption-label]');
+    const text = $('[data-hero-caption-text]');
+    if (slides.length < 2 || !label || !text) return;
+    const captions = {
+      dwut: ['FEATURED PROJECT', 'One toolkit. Your whole PC.'],
+      darkcord: ['CLIENT PAGE', 'Choose your Discord client.']
+    };
+    let activeIndex = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+    window.setInterval(() => {
+      slides[activeIndex].classList.remove('is-active');
+      activeIndex = (activeIndex + 1) % slides.length;
+      slides[activeIndex].classList.add('is-active');
+      const caption = captions[slides[activeIndex].dataset.heroSlide];
+      if (caption) {
+        label.textContent = caption[0];
+        text.textContent = caption[1];
+      }
+    }, 5000);
+  }
+
   function setupMotion() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const revealTargets = $$('.hero-copy, .hero-visual, .intro-strip, .section-heading, .project-card, .closing');
@@ -243,6 +268,7 @@
       revealTargets.forEach(el => el.classList.add('is-visible'));
       return;
     }
+
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -281,8 +307,12 @@
     setupNavigation();
     setupDialog();
     renderProjects();
+    setupHeroCarousel();
     setupMotion();
-    window.addEventListener('resize', fitAllPreviews, { passive: true });
+    window.addEventListener('resize', () => {
+      fitAllPreviews();
+      if (activeStage) fitExpandedPreview(activeStage);
+    }, { passive: true });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
