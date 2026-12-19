@@ -241,7 +241,8 @@
     const slides = $$('.hero-slide');
     const label = $('[data-hero-caption-label]');
     const text = $('[data-hero-caption-text]');
-    if (slides.length < 2 || !label || !text) return;
+    const index = $('[data-hero-index]');
+    if (slides.length < 2 || !label || !text || !index) return;
     const captions = {
       dwut: ['FEATURED PROJECT', 'One toolkit. Your whole PC.'],
       darkcord: ['CLIENT PAGE', 'Choose your Discord client.']
@@ -253,12 +254,13 @@
       slides[activeIndex].classList.remove('is-active');
       activeIndex = (activeIndex + 1) % slides.length;
       slides[activeIndex].classList.add('is-active');
+      index.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
       const caption = captions[slides[activeIndex].dataset.heroSlide];
       if (caption) {
         label.textContent = caption[0];
         text.textContent = caption[1];
       }
-    }, 5000);
+    }, 4000);
   }
 
   function setupMotion() {
