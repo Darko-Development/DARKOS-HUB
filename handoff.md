@@ -1,4 +1,4 @@
-# DARKO.DEV Hub — developer handoff
+# DARKO-DEVELOPMENT Hub — developer handoff
 
 ## Objective
 A clean central Darko Development website, styled after the DWUT website, that introduces available projects and gives visitors a way to try the existing live previews before visiting the official product sites.

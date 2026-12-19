@@ -1,4 +1,4 @@
-name: Deploy DARKO.DEV Hub to GitHub Pages
+name: Deploy DARKO-DEVELOPMENT Hub to GitHub Pages
 
 on:
   push:

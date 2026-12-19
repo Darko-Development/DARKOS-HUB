@@ -48,7 +48,7 @@
           </div>
           <div class="preview-stage" data-preview-stage="${escapeHTML(project.id)}">
             <div class="preview-loading"><span class="loading-line"></span><span>Loading official preview…</span></div>
-            <iframe data-src="${escapeHTML(project.previewUrl)}" title="${escapeHTML(project.previewTitle)}" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write"></iframe>
+            <iframe src="${escapeHTML(project.previewUrl)}" title="${escapeHTML(project.previewTitle)}" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write"></iframe>
           </div>
           <div class="preview-note"><span>${escapeHTML(project.previewKind === 'dwut' ? 'SAFE BROWSER DEMO' : 'BROWSER-ONLY SIMULATION')}</span><p>${escapeHTML(project.previewNote)}</p></div>
         </div>
@@ -95,13 +95,11 @@
   }
 
   function attachPreviewLoadStates() {
-    $$('iframe[data-src]', projectList).forEach(frame => {
+    $$('iframe[src]', projectList).forEach(frame => {
       frame.addEventListener('load', () => {
         const loading = frame.closest('.preview-stage')?.querySelector('.preview-loading');
         if (loading) loading.classList.add('is-loaded');
       }, { once: true });
-      frame.src = frame.dataset.src;
-      delete frame.dataset.src;
     });
   }
 

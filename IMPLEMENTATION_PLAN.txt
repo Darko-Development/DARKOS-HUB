@@ -1,4 +1,4 @@
-DARKO.DEV — CENTRAL PROJECT HUB
+DARKO-DEVELOPMENT — CENTRAL PROJECT HUB
 
 GOAL
 Create a polished, DWUT-inspired Darko Development hub that brings the existing DWUT and DARKCORD interactive previews into one place while keeping each project's official website as the destination for full information, downloads, releases and tool pages.
@@ -33,7 +33,7 @@ IMPLEMENTATION TASKS
 - [x] Attempt browser visual/runtime test; Chromium navigation to the local site was blocked with ERR_BLOCKED_BY_ADMINISTRATOR. This remains an owner-side check.
 
 DESIGN NOTES
-- Identity: DARKO.DEV / DARKO DEVELOPMENT.
+- Identity: DARKO-DEVELOPMENT.
 - Primary accent: DWUT's pink (#ff00a8), supported by restrained cool secondary gradients.
 - The mascot must come from the original DWUT Slime.create() implementation and its original stylesheet. Do not add a ring or glow around it.
 - Keep cards editorial and spacious: project copy, capability tags, live preview, and Explore action.
@@ -49,7 +49,7 @@ IMPLEMENTATION LOG
 Initial plan created before code changes. Implementation log updated after the hub reached a static-validated state.
 
 IMPLEMENTATION LOG — 2026-12-19
-- [x] Built responsive DARKO.DEV page with DWUT-inspired dark palette, pink accent, Manrope/Rajdhani/IBM Plex Mono typography, restrained gradients and clean spacing.
+- [x] Built responsive DARKO-DEVELOPMENT page with DWUT-inspired dark palette, pink accent, Manrope/Rajdhani/IBM Plex Mono typography, restrained gradients and clean spacing.
 - [x] Reused the DWUT dashboard screenshot as a hero visual.
 - [x] Copied `slime.js` and `slime.css` unchanged from the uploaded DWUT website archive; byte comparison passed for both files.
 - [x] Mounted the exact original Slime.create() mascot in the header, the DWUT project identity and footer.

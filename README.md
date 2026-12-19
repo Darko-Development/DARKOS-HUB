@@ -1,4 +1,4 @@
-# DARKO.DEV — Project Hub
+# DARKO-DEVELOPMENT — Project Hub
 
 A central project directory for Darko Development. The hub introduces each project, embeds its existing interactive preview, and sends visitors to the official project website for the complete feature tour, releases, documentation and downloads.
 
