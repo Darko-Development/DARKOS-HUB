@@ -239,14 +239,8 @@
 
   function setupHeroCarousel() {
     const slides = $$('.hero-slide-card');
-    const label = $('[data-hero-caption-label]');
-    const text = $('[data-hero-caption-text]');
     const index = $('[data-hero-index]');
-    if (slides.length < 2 || !label || !text || !index) return;
-    const captions = {
-      dwut: ['FEATURED PROJECT', 'One toolkit. Your whole PC.'],
-      darkcord: ['CLIENT PAGE', 'Choose your Discord client.']
-    };
+    if (slides.length < 2 || !index) return;
     let activeIndex = slides.findIndex(slide => slide.classList.contains('is-active'));
     if (activeIndex < 0) activeIndex = 0;
     window.setInterval(() => {
@@ -260,13 +254,8 @@
       window.setTimeout(() => {
         outgoing.classList.remove('is-shuffling');
         incoming.classList.remove('is-entering');
-      }, 1000);
+      }, 1200);
       index.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-      const caption = captions[slides[activeIndex].dataset.heroSlide];
-      if (caption) {
-        label.textContent = caption[0];
-        text.textContent = caption[1];
-      }
     }, 4000);
   }
 
