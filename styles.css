@@ -88,7 +88,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--pink-light);outline
 .hero-meta i{display:block;width:1px;height:10px;background:rgba(255,255,255,.18)}
 .hero-visual{position:relative;min-width:0;padding:18px 0 10px}
 .hero-visual::before{content:"";position:absolute;right:-8%;top:-11%;width:78%;height:80%;border-radius:50%;background:radial-gradient(circle,rgba(255,0,168,.16),rgba(43,82,120,.08) 43%,transparent 72%);filter:blur(18px);pointer-events:none}
-.hero-visual-label{position:absolute;z-index:3;top:-8px;right:8px;display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid rgba(255,255,255,.12);border-radius:5px;background:rgba(10,10,12,.84);backdrop-filter:blur(12px);font:400 7px var(--mono);letter-spacing:.12em;color:#837a88}
+.hero-visual-label{position:absolute;z-index:3;top:-27px;right:0;display:flex;align-items:center;gap:9px;padding:0;border:0;background:none;font:400 8px var(--mono);letter-spacing:.14em;color:#817986}
+.hero-visual-label::before{content:"";width:18px;height:1px;background:linear-gradient(90deg,var(--pink),transparent)}
 .hero-visual-label strong{color:#f4b4df;font-weight:400}
 .hero-window{position:relative;z-index:1;overflow:visible;border:1px solid rgba(255,255,255,.17);border-radius:10px;background:#101013;box-shadow:0 28px 80px rgba(0,0,0,.48)}
 .hero-window--stacked>*,.hero-window--stacked>.hero-window-images{position:relative;z-index:1}
