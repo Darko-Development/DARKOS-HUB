@@ -238,7 +238,7 @@
   }
 
   function setupHeroCarousel() {
-    const slides = $$('.hero-slide');
+    const slides = $$('.hero-slide-card');
     const label = $('[data-hero-caption-label]');
     const text = $('[data-hero-caption-text]');
     const index = $('[data-hero-index]');
