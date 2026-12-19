@@ -1,0 +1,75 @@
+DARKO.DEV — CENTRAL PROJECT HUB
+
+GOAL
+Create a polished, DWUT-inspired Darko Development hub that brings the existing DWUT and DARKCORD interactive previews into one place while keeping each project's official website as the destination for full information, downloads, releases and tool pages.
+
+USER REQUIREMENTS
+- The overall site should closely follow the DWUT website's clean, professional visual direction.
+- Use the exact same animated slime mascot implementation from DWUT; do not redraw, approximate, or replace it.
+- Use a restrained dark theme with DWUT's pink accent, clean typography and purposeful spacing.
+- No emoji decoration, generic AI-dashboard aesthetic, unnecessary dot patterns, or extra circle/glow around the slime.
+- Show the actual interactive DWUT V11 launcher/renderer and the actual DARKCORD installer preview, not static screenshot substitutes.
+- Give each project a short explanation and a clear Explore button linking to its existing official product page.
+- Treat this site as a hub: full tool information, downloads and future tool pages remain on the actual project websites.
+- Make adding future projects straightforward, with a reusable project-card/preview configuration.
+- Responsive layout and clear browser-only preview labels.
+
+PLAN CHECK
+- New hub directory checked before implementation; no existing IMPLEMENTATION_PLAN.txt or handoff.md was present.
+- Created both files at the hub root before making website code changes.
+- Reviewed the uploaded DWUT website package and continued its existing plan conventions; reused its exact slime.js and slime.css.
+- Reviewed both live websites. DWUT preview source is /renderer.html; DARKCORD's interactive preview is anchored at #installer-preview.
+
+IMPLEMENTATION TASKS
+- [x] Inspect existing DWUT plan, handoff, exact slime source and site structure.
+- [x] Inspect both live project pages and identify direct interactive preview URLs.
+- [x] Create hub page structure, navigation, hero, project cards and footer.
+- [x] Reuse the original DWUT slime files and exact Slime.create() mounting behavior.
+- [x] Embed the original DWUT renderer and DARKCORD installer preview in their own responsive mini-preview frames.
+- [x] Add an expand-preview modal that preserves the current iframe instance/state.
+- [x] Add a single project catalogue/config file so future project cards can be added consistently.
+- [x] Add README instructions for local testing, GitHub Pages deployment and adding future projects.
+- [x] Run JS syntax checks, HTML/CSS structural checks and verify local asset references. (ZIP integrity is checked after archive creation.)
+- [x] Attempt browser visual/runtime test; Chromium navigation to the local site was blocked with ERR_BLOCKED_BY_ADMINISTRATOR. This remains an owner-side check.
+
+DESIGN NOTES
+- Identity: DARKO.DEV / DARKO DEVELOPMENT.
+- Primary accent: DWUT's pink (#ff00a8), supported by restrained cool secondary gradients.
+- The mascot must come from the original DWUT Slime.create() implementation and its original stylesheet. Do not add a ring or glow around it.
+- Keep cards editorial and spacious: project copy, capability tags, live preview, and Explore action.
+- Avoid emoji and decorative dot grids.
+
+PREVIEW SOURCES
+- DWUT live renderer: https://darko-development.github.io/DWUT-WEBSITE/renderer.html
+- DARKCORD installer preview: https://darko-development.github.io/DARKCORD-WEBSITE/#installer-preview
+- Official DWUT product page: https://darko-development.github.io/DWUT-WEBSITE/
+- Official DARKCORD product page: https://darko-development.github.io/DARKCORD-WEBSITE/
+
+IMPLEMENTATION LOG
+Initial plan created before code changes. Implementation log updated after the hub reached a static-validated state.
+
+IMPLEMENTATION LOG — 2026-12-19
+- [x] Built responsive DARKO.DEV page with DWUT-inspired dark palette, pink accent, Manrope/Rajdhani/IBM Plex Mono typography, restrained gradients and clean spacing.
+- [x] Reused the DWUT dashboard screenshot as a hero visual.
+- [x] Copied `slime.js` and `slime.css` unchanged from the uploaded DWUT website archive; byte comparison passed for both files.
+- [x] Mounted the exact original Slime.create() mascot in the header, the DWUT project identity and footer.
+- [x] Added a data-driven two-project directory in `projects.js`.
+- [x] Added a DWUT live renderer iframe at `/renderer.html` and the DARKCORD live installer iframe at `/#installer-preview`.
+- [x] Added fit-to-card scaling and an Expand dialog that moves the same iframe node to preserve session/state; fixed restoration to the original DOM position.
+- [x] Added responsive navigation, accessible labels, Escape-key close, reduced-motion handling and local font assets.
+- [x] Added a GitHub Pages Actions workflow, README, plan and developer handoff.
+- [x] `node --check` passed for app.js, projects.js and slime.js.
+- [x] tinycss2 parsed styles.css (163 rules) and slime.css (32 rules) without stylesheet/token errors.
+- [x] index.html audit: 13 unique IDs, 9 local references, no missing assets; all 3 script sources exist.
+- [x] All 6 local font files exist and the DWUT hero image is present.
+- [x] Archive packaging and ZIP integrity check completed.
+- [ ] Browser visual/runtime verification is not complete. Chromium returned `net::ERR_BLOCKED_BY_ADMINISTRATOR` when navigating to localhost, so the page could not be rendered or interacted with in this environment.
+
+SAFETY / ACCURACY
+- The DWUT renderer is explicitly described by its source site as a safe browser demo using simulated hardware/Windows data, not the user's actual PC.
+- The DARKCORD preview is explicitly described by its source site as a browser-only simulation; it does not access the user's local files.
+- The hub must not claim either preview installs or changes software on the visitor's computer.
+- Do not duplicate or rehost the product applications; embed the live official previews and link to their official sites.
+
+HANDOFF
+See handoff.md for architecture, files, test status and remaining owner-side checks.

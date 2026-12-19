@@ -1,0 +1,246 @@
+(() => {
+  'use strict';
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const projectList = $('#projectList');
+  const dialog = $('#previewDialog');
+  const dialogStage = $('#previewDialogStage');
+  const dialogTitle = $('#previewDialogTitle');
+  const closeButton = $('#closePreview');
+  const originalParents = new WeakMap();
+  let activeStage = null;
+  let activeExpandButton = null;
+  let previousFocus = null;
+  let previewObserver = null;
+
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+  }
+
+  function projectMarkup(project, index) {
+    const reverseClass = index % 2 ? ' project-card--reverse' : '';
+    const monogram = escapeHTML(project.monogram || String(project.shortName || 'PR').slice(0, 2).toUpperCase());
+    const brand = project.brandKind === 'slime'
+      ? '<span class="project-brand-slime exact-slime" data-exact-slime data-slime-size="31" aria-hidden="true"></span>'
+      : `<span class="project-brand-monogram" aria-hidden="true">${monogram}</span>`;
+    const tags = (project.features || []).map(feature => `<span class="feature-tag">${escapeHTML(feature)}</span>`).join('');
+    return `
+      <article class="project-card${reverseClass}" id="project-${escapeHTML(project.id)}" data-project-id="${escapeHTML(project.id)}" aria-label="${escapeHTML(project.title || project.shortName)} project">
+        <div class="project-copy">
+          <div class="project-kicker"><span>${escapeHTML(project.number)}</span><i aria-hidden="true"></i>${escapeHTML(project.category)}</div>
+          <div class="project-brand-row">${brand}<span class="project-shortname">${escapeHTML(project.shortName)}</span></div>
+          <h3>${escapeHTML(project.descriptor)}</h3>
+          <p class="project-description">${escapeHTML(project.description)}</p>
+          <p class="project-details">${escapeHTML(project.details)}</p>
+          <div class="feature-tags">${tags}</div>
+          <div class="project-actions">
+            <a class="button button-primary" href="${escapeHTML(project.exploreUrl)}" target="_blank" rel="noopener noreferrer">Explore ${escapeHTML(project.shortName)} <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="${escapeHTML(project.sourceUrl)}" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="project-preview" data-preview-project="${escapeHTML(project.id)}">
+          <div class="preview-topbar">
+            <div class="preview-topbar-title"><span class="preview-square" aria-hidden="true"></span><span>LIVE INTERACTIVE PREVIEW</span></div>
+            <button class="preview-expand" type="button" data-expand-preview="${escapeHTML(project.id)}" aria-label="Expand ${escapeHTML(project.shortName)} preview">Expand <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="preview-stage" data-preview-stage="${escapeHTML(project.id)}">
+            <div class="preview-loading"><span class="loading-line"></span><span>Loading official preview…</span></div>
+            <iframe data-src="${escapeHTML(project.previewUrl)}" title="${escapeHTML(project.previewTitle)}" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write"></iframe>
+          </div>
+          <div class="preview-note"><span>${escapeHTML(project.previewKind === 'dwut' ? 'SAFE BROWSER DEMO' : 'BROWSER-ONLY SIMULATION')}</span><p>${escapeHTML(project.previewNote)}</p></div>
+        </div>
+      </article>`;
+  }
+
+  function renderProjects() {
+    const projects = Array.isArray(window.DARKO_PROJECTS) ? window.DARKO_PROJECTS : [];
+    if (!projects.length) {
+      projectList.innerHTML = '<p class="project-loading">No projects have been added yet.</p>';
+      return;
+    }
+    projectList.innerHTML = projects.map(projectMarkup).join('');
+    mountExactSlimes();
+    attachPreviewLoadStates();
+    fitAllPreviews();
+    bindExpandButtons();
+    observePreviews();
+  }
+
+  function mountExactSlimes() {
+    if (!window.Slime || typeof window.Slime.create !== 'function') return;
+    $$('[data-exact-slime]').forEach(host => {
+      if (host.dataset.mounted === '1') return;
+      const size = Number(host.dataset.slimeSize || 36);
+      const slime = window.Slime.create({ size });
+      host.replaceChildren(slime.el);
+      host.dataset.mounted = '1';
+      host.addEventListener('pointermove', event => {
+        const rect = host.getBoundingClientRect();
+        slime.look(
+          (event.clientX - rect.left - rect.width / 2) / Math.max(1, rect.width / 2),
+          (event.clientY - rect.top - rect.height / 2) / Math.max(1, rect.height / 2)
+        );
+      });
+      host.addEventListener('pointerleave', () => slime.look(0, 0));
+      host.addEventListener('click', () => slime.jiggle());
+    });
+    const icon = $('link[rel="icon"]');
+    if (icon && window.Slime.sprite) {
+      const match = window.Slime.sprite.match(/^url\(["']?(.*?)["']?\)$/);
+      if (match) icon.href = match[1];
+    }
+  }
+
+  function attachPreviewLoadStates() {
+    $$('iframe[data-src]', projectList).forEach(frame => {
+      frame.addEventListener('load', () => {
+        const loading = frame.closest('.preview-stage')?.querySelector('.preview-loading');
+        if (loading) loading.classList.add('is-loaded');
+      }, { once: true });
+      frame.src = frame.dataset.src;
+      delete frame.dataset.src;
+    });
+  }
+
+  function fitPreview(stage) {
+    if (!stage || stage.classList.contains('is-expanded')) return;
+    const frame = $('iframe', stage);
+    if (!frame) return;
+    const scale = Math.min(stage.clientWidth / 1080, 0.76);
+    const safeScale = Math.max(0.26, scale);
+    stage.style.height = `${760 * safeScale}px`;
+    frame.style.width = '1080px';
+    frame.style.height = '760px';
+    frame.style.transform = `scale(${safeScale})`;
+  }
+
+  function fitAllPreviews() {
+    $$('[data-preview-stage]', projectList).forEach(fitPreview);
+  }
+
+  function observePreviews() {
+    if ('ResizeObserver' in window) {
+      if (previewObserver) previewObserver.disconnect();
+      previewObserver = new ResizeObserver(entries => entries.forEach(entry => fitPreview(entry.target)));
+      $$('[data-preview-stage]', projectList).forEach(stage => previewObserver.observe(stage));
+    }
+  }
+
+  function bindExpandButtons() {
+    $$('[data-expand-preview]', projectList).forEach(button => {
+      button.addEventListener('click', () => openPreview(button.dataset.expandPreview, button));
+    });
+  }
+
+  function openPreview(projectId, trigger) {
+    const project = (window.DARKO_PROJECTS || []).find(item => item.id === projectId);
+    const stage = $(`[data-preview-stage="${CSS.escape(projectId)}"]`, projectList);
+    if (!project || !stage) return;
+    activeStage = stage;
+    activeExpandButton = trigger;
+    previousFocus = document.activeElement;
+    originalParents.set(stage, { parent: stage.parentElement, nextSibling: stage.nextSibling });
+    dialogTitle.textContent = `${project.shortName} — interactive preview`;
+    dialogStage.append(stage);
+    stage.classList.add('is-expanded');
+    stage.style.height = 'min(76vh, 850px)';
+    const frame = $('iframe', stage);
+    if (frame) {
+      frame.style.width = '100%';
+      frame.style.height = '100%';
+      frame.style.transform = 'none';
+    }
+    dialog.hidden = false;
+    document.body.classList.add('dialog-open');
+    closeButton.focus();
+  }
+
+  function closePreview() {
+    if (dialog.hidden) return;
+    if (activeStage) {
+      const restore = originalParents.get(activeStage);
+      if (restore?.parent) restore.parent.insertBefore(activeStage, restore.nextSibling);
+      activeStage.classList.remove('is-expanded');
+      activeStage.style.height = '';
+      fitPreview(activeStage);
+    }
+    dialog.hidden = true;
+    document.body.classList.remove('dialog-open');
+    if (activeExpandButton) activeExpandButton.focus();
+    else if (previousFocus && previousFocus.focus) previousFocus.focus();
+    activeStage = null;
+    activeExpandButton = null;
+  }
+
+  function setupNavigation() {
+    const toggle = $('#menuToggle');
+    const nav = $('#mainNav');
+    if (!toggle || !nav) return;
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      nav.classList.toggle('is-open', open);
+    });
+    $$('a', nav).forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation');
+    }));
+  }
+
+  function setupMotion() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealTargets = $$('.hero-copy, .hero-visual, .intro-strip, .section-heading, .project-card, .closing');
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      revealTargets.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach(el => {
+      el.classList.add('reveal-on-scroll');
+      observer.observe(el);
+    });
+  }
+
+  function setupDialog() {
+    closeButton.addEventListener('click', closePreview);
+    $$('[data-close-preview]', dialog).forEach(el => el.addEventListener('click', closePreview));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !dialog.hidden) closePreview();
+      if (event.key === 'Tab' && !dialog.hidden) {
+        const focusable = $$('button, a[href], iframe', dialog).filter(el => !el.hasAttribute('disabled'));
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault(); first.focus();
+        }
+      }
+    });
+  }
+
+  function init() {
+    $('#currentYear').textContent = String(new Date().getFullYear());
+    setupNavigation();
+    setupDialog();
+    renderProjects();
+    setupMotion();
+    window.addEventListener('resize', fitAllPreviews, { passive: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
