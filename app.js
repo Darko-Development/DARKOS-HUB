@@ -260,7 +260,7 @@
       window.setTimeout(() => {
         outgoing.classList.remove('is-shuffling');
         incoming.classList.remove('is-entering');
-      }, 850);
+      }, 1000);
       index.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
       const caption = captions[slides[activeIndex].dataset.heroSlide];
       if (caption) {
