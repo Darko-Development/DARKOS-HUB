@@ -202,6 +202,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--pink-light);outline
 .preview-dialog-stage{padding:0;background:#08080a;min-height:240px;overflow:auto}
 .preview-stage.is-expanded{width:100%;height:min(76vh,850px)!important;min-height:0;overflow:auto}
 .preview-stage.is-expanded iframe{position:relative;display:block;left:0;top:0;width:100%!important;height:100%!important;transform:none!important}
+.preview-stage.is-expanded.is-preview-focus iframe{width:1080px!important;height:760px!important;transform-origin:top left}
 .preview-stage.is-expanded .preview-loading{display:none}
 .preview-dialog-footer{min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 17px;border-top:1px solid var(--line-soft);background:#0c0c0e;color:#766e7a;font:400 7px var(--mono);letter-spacing:.1em}
 

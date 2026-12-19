@@ -17,7 +17,7 @@ The hub's `slime.js` and `slime.css` are byte-identical to the uploaded DWUT web
 - DWUT site: `https://darko-development.github.io/DWUT-WEBSITE/`
 - DWUT preview: `https://darko-development.github.io/DWUT-WEBSITE/renderer.html`
 - DARKCORD site: `https://darko-development.github.io/DARKCORD-WEBSITE/`
-- DARKCORD preview: `https://darko-development.github.io/DARKCORD-WEBSITE/#installer-preview`
+- DARKCORD preview: `https://darko-development.github.io/DARKCORD-WEBSITE/` (the hub crops the live installer preview from the page)
 
 The DARKCORD source confirms the `installer-preview` element is the interactive installer preview. The DWUT site's product page embeds `renderer.html` as the original V11 main renderer. Both previews are hosted by their existing official sites; this hub does not reimplement or redistribute those preview apps.
 
@@ -25,7 +25,7 @@ The DARKCORD source confirms the `installer-preview` element is the interactive 
 - `index.html`: hub page, header/navigation, hero, about section, project directory mount, closing section, footer and accessible preview dialog.
 - `styles.css`: responsive DWUT-inspired theme using local Manrope, Rajdhani and IBM Plex Mono fonts; no emoji decoration or dot-grid background.
 - `projects.js`: single data catalogue for every project card. Add future projects here with a preview URL, short explanation, feature tags and official destination links.
-- `app.js`: data-driven project cards, exact Slime.create() mounting, iframe load states, preview scaling, same-node expand/restore modal, mobile navigation and reduced-motion handling.
+- `app.js`: data-driven project cards, exact Slime.create() mounting, iframe load states, preview scaling, DARKCORD installer-window cropping, same-node expand/restore modal, mobile navigation and reduced-motion handling.
 - `slime.js`, `slime.css`: unchanged DWUT mascot source.
 - `assets/dwut-dashboard.webp`: DWUT dashboard hero visual.
 - `assets/fonts/`: self-hosted font files copied from the uploaded DWUT website archive.

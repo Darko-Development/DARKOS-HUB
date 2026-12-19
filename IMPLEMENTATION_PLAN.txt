@@ -18,7 +18,7 @@ PLAN CHECK
 - New hub directory checked before implementation; no existing IMPLEMENTATION_PLAN.txt or handoff.md was present.
 - Created both files at the hub root before making website code changes.
 - Reviewed the uploaded DWUT website package and continued its existing plan conventions; reused its exact slime.js and slime.css.
-- Reviewed both live websites. DWUT preview source is /renderer.html; DARKCORD's interactive preview is anchored at #installer-preview.
+- Reviewed both live websites. DWUT preview source is /renderer.html; DARKCORD's live page contains the installer preview that the hub crops to its own window.
 
 IMPLEMENTATION TASKS
 - [x] Inspect existing DWUT plan, handoff, exact slime source and site structure.
@@ -41,7 +41,7 @@ DESIGN NOTES
 
 PREVIEW SOURCES
 - DWUT live renderer: https://darko-development.github.io/DWUT-WEBSITE/renderer.html
-- DARKCORD installer preview: https://darko-development.github.io/DARKCORD-WEBSITE/#installer-preview
+- DARKCORD live page: https://darko-development.github.io/DARKCORD-WEBSITE/
 - Official DWUT product page: https://darko-development.github.io/DWUT-WEBSITE/
 - Official DARKCORD product page: https://darko-development.github.io/DARKCORD-WEBSITE/
 
@@ -54,7 +54,7 @@ IMPLEMENTATION LOG — 2026-12-19
 - [x] Copied `slime.js` and `slime.css` unchanged from the uploaded DWUT website archive; byte comparison passed for both files.
 - [x] Mounted the exact original Slime.create() mascot in the header, the DWUT project identity and footer.
 - [x] Added a data-driven two-project directory in `projects.js`.
-- [x] Added a DWUT live renderer iframe at `/renderer.html` and the DARKCORD live installer iframe at `/#installer-preview`.
+- [x] Added a DWUT live renderer iframe at `/renderer.html` and cropped the DARKCORD live installer preview to its actual interactive window.
 - [x] Added fit-to-card scaling and an Expand dialog that moves the same iframe node to preserve session/state; fixed restoration to the original DOM position.
 - [x] Added responsive navigation, accessible labels, Escape-key close, reduced-motion handling and local font assets.
 - [x] Added a GitHub Pages Actions workflow, README, plan and developer handoff.

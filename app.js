@@ -9,6 +9,12 @@
   const dialogTitle = $('#previewDialogTitle');
   const closeButton = $('#closePreview');
   const originalParents = new WeakMap();
+  const darkcordFocus = {
+    width: 465.64,
+    height: 405,
+    x: 582,
+    y: 175
+  };
   let activeStage = null;
   let activeExpandButton = null;
   let previousFocus = null;
@@ -41,12 +47,12 @@
             <a class="text-link" href="${escapeHTML(project.sourceUrl)}" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="project-preview" data-preview-project="${escapeHTML(project.id)}">
+        <div class="project-preview" data-preview-project="${escapeHTML(project.id)}" data-preview-kind="${escapeHTML(project.previewKind)}">
           <div class="preview-topbar">
             <div class="preview-topbar-title"><span class="preview-square" aria-hidden="true"></span><span>LIVE INTERACTIVE PREVIEW</span></div>
             <button class="preview-expand" type="button" data-expand-preview="${escapeHTML(project.id)}" aria-label="Expand ${escapeHTML(project.shortName)} preview">Expand <span aria-hidden="true">↗</span></button>
           </div>
-          <div class="preview-stage" data-preview-stage="${escapeHTML(project.id)}">
+          <div class="preview-stage" data-preview-stage="${escapeHTML(project.id)}" data-preview-kind="${escapeHTML(project.previewKind)}">
             <div class="preview-loading"><span class="loading-line"></span><span>Loading official preview…</span></div>
             <iframe src="${escapeHTML(project.previewUrl)}" title="${escapeHTML(project.previewTitle)}" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write"></iframe>
           </div>
@@ -107,6 +113,16 @@
     if (!stage || stage.classList.contains('is-expanded')) return;
     const frame = $('iframe', stage);
     if (!frame) return;
+    if (stage.dataset.previewKind === 'darkcord') {
+      const scale = stage.clientWidth / darkcordFocus.width;
+      stage.style.height = `${darkcordFocus.height * scale}px`;
+      frame.style.width = '1080px';
+      frame.style.height = '760px';
+      frame.style.left = '0';
+      frame.style.top = '0';
+      frame.style.transform = `scale(${scale}) translate(-${darkcordFocus.x}px, -${darkcordFocus.y}px)`;
+      return;
+    }
     const scale = Math.min(stage.clientWidth / 1080, 0.76);
     const safeScale = Math.max(0.26, scale);
     stage.style.height = `${760 * safeScale}px`;
@@ -117,6 +133,25 @@
 
   function fitAllPreviews() {
     $$('[data-preview-stage]', projectList).forEach(fitPreview);
+  }
+
+  function fitExpandedPreview(stage) {
+    const frame = $('iframe', stage);
+    if (!frame || stage.dataset.previewKind !== 'darkcord') return;
+    const scale = Math.min(
+      stage.clientWidth / darkcordFocus.width,
+      stage.clientHeight / darkcordFocus.height
+    );
+    const targetWidth = darkcordFocus.width * scale;
+    frame.style.setProperty('width', '1080px', 'important');
+    frame.style.setProperty('height', '760px', 'important');
+    frame.style.setProperty('left', `${(stage.clientWidth - targetWidth) / 2}px`, 'important');
+    frame.style.setProperty('top', '0', 'important');
+    frame.style.setProperty(
+      'transform',
+      `scale(${scale}) translate(-${darkcordFocus.x}px, -${darkcordFocus.y}px)`,
+      'important'
+    );
   }
 
   function observePreviews() {
@@ -144,9 +179,10 @@
     dialogTitle.textContent = `${project.shortName} — interactive preview`;
     dialogStage.append(stage);
     stage.classList.add('is-expanded');
+    if (stage.dataset.previewKind === 'darkcord') stage.classList.add('is-preview-focus');
     stage.style.height = 'min(76vh, 850px)';
     const frame = $('iframe', stage);
-    if (frame) {
+    if (frame && stage.dataset.previewKind !== 'darkcord') {
       frame.style.width = '100%';
       frame.style.height = '100%';
       frame.style.transform = 'none';
@@ -154,6 +190,7 @@
     dialog.hidden = false;
     document.body.classList.add('dialog-open');
     closeButton.focus();
+    requestAnimationFrame(() => fitExpandedPreview(stage));
   }
 
   function closePreview() {
@@ -162,7 +199,16 @@
       const restore = originalParents.get(activeStage);
       if (restore?.parent) restore.parent.insertBefore(activeStage, restore.nextSibling);
       activeStage.classList.remove('is-expanded');
+      activeStage.classList.remove('is-preview-focus');
       activeStage.style.height = '';
+      const frame = $('iframe', activeStage);
+      if (frame && activeStage.dataset.previewKind === 'darkcord') {
+        frame.style.removeProperty('left');
+        frame.style.removeProperty('top');
+        frame.style.removeProperty('width');
+        frame.style.removeProperty('height');
+        frame.style.removeProperty('transform');
+      }
       fitPreview(activeStage);
     }
     dialog.hidden = true;

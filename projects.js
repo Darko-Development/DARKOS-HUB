@@ -28,7 +28,7 @@ window.DARKO_PROJECTS = [
     description: 'A family of Discord client builds, bringing desktop and mobile options together with a guided installation experience.',
     details: 'Try the interactive installer preview, then visit the official DARKCORD website for supported builds, release information, source repositories and the full EULA.',
     features: ['Desktop builds', 'Mobile build', 'Guided installer', 'GitHub-sourced releases'],
-    previewUrl: 'https://darko-development.github.io/DARKCORD-WEBSITE/#installer-preview',
+    previewUrl: 'https://darko-development.github.io/DARKCORD-WEBSITE/',
     previewTitle: 'DARKCORD interactive installer preview',
     previewNote: 'This is a browser-only installer simulation. It does not access Discord folders or files on your device.',
     exploreUrl: 'https://darko-development.github.io/DARKCORD-WEBSITE/',

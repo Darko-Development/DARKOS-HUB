@@ -5,7 +5,7 @@ A central project directory for Darko Development. The hub introduces each proje
 ## Included projects
 
 - **DWUT** — embeds the official V11 main renderer from `DWUT-WEBSITE/renderer.html`.
-- **DARKCORD** — embeds the official installer preview from `DARKCORD-WEBSITE/#installer-preview`.
+- **DARKCORD** — crops the official DARKCORD installer preview from the live project page.
 
 Both previews are served by their original project websites. The hub does not copy, recreate, or replace those applications.
 
